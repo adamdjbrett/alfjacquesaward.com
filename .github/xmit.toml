@@ -1,0 +1,9 @@
+[[redirects]]
+from = "^/give/?$"
+to = "https://givebutter.com/alfaward"
+permanent = true
+
+[[redirects]]
+from = "^/.*$"
+to = "https://givebutter.com/alfaward?promo=ALFIE"
+permanent = true
