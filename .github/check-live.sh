@@ -3,7 +3,7 @@ set -euo pipefail
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-site=https://www.alfjacquesaward.com
+site=https://alfjacquesaward.com
 
 check_url() {
   local url=$1 expected=$2 actual status
@@ -24,7 +24,7 @@ check_url() {
 }
 
 verify() {
-  check_url 'https://alfjacquesaward.com/about/?check=deploy' "301 $site/about/?check=deploy" || return 1
+  check_url 'https://www.alfjacquesaward.com/about/' "301 $site/about/" || return 1
   check_url "$site/give" '301 https://givebutter.com/alfaward' || return 1
   check_url "$site/" '301 https://givebutter.com/alfaward?promo=ALFIE' || return 1
 }
